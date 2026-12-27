@@ -21,3 +21,12 @@ body.large .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}body.large .tile
 @media(prefers-reduced-motion:reduce){.spin-ring{animation:none}}
 /* Firebase cloud status */
 [hidden]{display:none!important}.header-actions{display:flex;gap:8px}.cloud-strip{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:6px 9px 6px 11px;margin:0 0 15px;background:var(--panel);color:var(--muted);font-size:12px}.cloud-strip #cloudStatus{flex:1;overflow-wrap:anywhere}.cloud-strip button{min-height:30px;padding:4px 9px;font-size:11px;color:var(--accent);background:transparent}.cloud-strip #cloudDot{width:7px;height:7px;border-radius:50%;background:#8496ab;flex-shrink:0}.cloud-strip #cloudDot[data-state=ok]{background:#5bf6ab;box-shadow:0 0 8px #5bf6ab}.cloud-strip #cloudDot[data-state=pending]{background:#f7c76b}.cloud-strip #cloudDot[data-state=error]{background:#ff9b9b}#accountDialog #loginButton{width:100%;margin-top:18px}#accountDialog #logout,#accountDialog #retryCloud{margin-top:12px;width:100%}
+
+/* v3.0.2 — uniform edit controls */
+.editbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:0 7px 8px;align-items:stretch;width:100%;min-width:0}
+.editbar button{display:grid;place-items:center;width:100%;min-width:0;height:35px;min-height:35px;padding:0;line-height:1;border-radius:8px;color:var(--muted);flex:none}
+.editbar button svg{display:block;width:18px;height:18px;pointer-events:none;flex:none}
+.editbar .edit-button{color:var(--accent)}
+.editbar button:hover:not(:disabled){color:var(--accent)}
+.editbar button:disabled{opacity:.28;cursor:default}
+@media(max-width:560px){.editbar{gap:3px;padding:0 4px 6px}.editbar button{height:30px;min-height:30px;border-radius:7px}.editbar button svg{width:16px;height:16px}}
