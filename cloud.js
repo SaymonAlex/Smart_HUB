@@ -29,22 +29,22 @@ function apply(data,closeEditor=false){
  render();$('#launchMode').value=prefs.launch;$('#sizeMode').value=prefs.size;
 }
 function status(){
- let text,action,state;
- if(!configured){text='Локально · Firebase не настроен';action='Настройка';state='local'}
- else if(starting){text='Подключение к Firebase…';action='Аккаунт';state='pending'}
- else if(loadError){text=loadError;action='Аккаунт';state='error'}
- else if(!uid){text='Локально · вход не выполнен';action='Войти';state='local'}
- else if(pending){text='Сохранение в облако…';action='Аккаунт';state='pending'}
- else if(!connected){text='Офлайн · облако недоступно';action='Аккаунт';state='error'}
- else if(!ready){text='Загрузка облачного списка…';action='Аккаунт';state='pending'}
- else{text='Firebase · синхронизировано';action='Аккаунт';state='ok'}
- $('#cloudStatus').textContent=text;$('#cloudDot').dataset.state=state;$('#cloudAction').textContent=action;
+ let text,state;
+ if(!configured){text='Локально · Firebase не настроен';state='local'}
+ else if(starting){text='Подключение к Firebase…';state='pending'}
+ else if(loadError){text=loadError;state='error'}
+ else if(!uid){text='Локально · вход не выполнен';state='local'}
+ else if(pending){text='Сохранение в облако…';state='pending'}
+ else if(!connected){text='Офлайн · облако недоступно';state='error'}
+ else if(!ready){text='Загрузка облачного списка…';state='pending'}
+ else{text='Firebase · синхронизировано';state='ok'}
+ $('#cloudStatus').textContent=text;$('#cloudStatus').dataset.state=state;$('#cloudDot').dataset.state=state;$('#account').title='Аккаунт · '+text;$('#account').setAttribute('aria-label','Аккаунт · '+text);
  if($('#accountDialog').open)updateAccount();
 }
 function updateAccount(){
  $('#loginForm').hidden=!(configured&&auth&&!uid&&!starting);$('#logout').hidden=!uid||!auth;$('#logout').disabled=pending;
  $('#retryCloud').hidden=!(configured&&loadError&&!auth);
- $('#accountInfo').textContent=!configured?'Заполни firebase-config.js параметрами своего веб-приложения. Инструкция в архиве.':uid?(auth?.currentUser?.email||'Облачный аккаунт')+' · '+$('#cloudStatus').textContent:auth?'Войди с Email и паролем, созданными в Firebase Authentication.':'Подключение ещё недоступно. Проверь сеть и конфигурацию.';
+ $('#accountInfo').textContent=!configured?'Заполни firebase-config.js параметрами своего веб-приложения. Инструкция в архиве.':uid?(auth?.currentUser?.email||'Облачный аккаунт'):auth?'Войди с Email и паролем, созданными в Firebase Authentication.':'Подключение ещё недоступно. Проверь сеть и конфигурацию.';
 }
 function canChange(){
  if(starting||uid&&(!ready||!connected||pending||loadError)){toast('Дождись подключения и синхронизации. Открывать сохранённые ссылки можно.');return false}
@@ -100,9 +100,9 @@ async function saveCloud(){
  finally{if(token===generation){pending=false;latest=null;status()}}
 }
 window.hubCloud={active:()=>!!uid,canChange,save:saveCloud};
-$('#account').innerHTML=svg('user');
+$('#account').insertAdjacentHTML('afterbegin',svg('user'));
 function showAccount(){$('#accountError').textContent='';$('#accountDialog').showModal();updateAccount()}
-$('#account').onclick=showAccount;$('#cloudAction').onclick=showAccount;
+$('#account').onclick=showAccount;
 $('#loginForm').onsubmit=async e=>{e.preventDefault();if(!auth)return;$('#loginButton').disabled=true;$('#accountError').textContent='';guest=snapshot();try{await api.signInWithEmailAndPassword(auth,$('#loginEmail').value.trim(),$('#loginPassword').value);$('#accountDialog').close()}catch(err){$('#accountError').textContent=errorText(err)}finally{$('#loginPassword').value='';$('#loginButton').disabled=false}};
 $('#logout').onclick=async()=>{if(!auth||pending)return;try{await api.signOut(auth);$('#accountDialog').close()}catch(e){$('#accountError').textContent=errorText(e)}};
 $('#retryCloud').onclick=()=>location.reload();

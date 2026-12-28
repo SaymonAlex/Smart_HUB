@@ -20,7 +20,17 @@ body.large .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}body.large .tile
 @media(max-width:340px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.spin-ring{animation:none}}
 /* Firebase cloud status */
-[hidden]{display:none!important}.header-actions{display:flex;gap:8px}.cloud-strip{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:6px 9px 6px 11px;margin:0 0 15px;background:var(--panel);color:var(--muted);font-size:12px}.cloud-strip #cloudStatus{flex:1;overflow-wrap:anywhere}.cloud-strip button{min-height:30px;padding:4px 9px;font-size:11px;color:var(--accent);background:transparent}.cloud-strip #cloudDot{width:7px;height:7px;border-radius:50%;background:#8496ab;flex-shrink:0}.cloud-strip #cloudDot[data-state=ok]{background:#5bf6ab;box-shadow:0 0 8px #5bf6ab}.cloud-strip #cloudDot[data-state=pending]{background:#f7c76b}.cloud-strip #cloudDot[data-state=error]{background:#ff9b9b}#accountDialog #loginButton{width:100%;margin-top:18px}#accountDialog #logout,#accountDialog #retryCloud{margin-top:12px;width:100%}
+[hidden]{display:none!important}.header-actions{display:flex;gap:8px}#account{position:relative}
+#cloudDot{position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:#8496ab;pointer-events:none;box-shadow:0 0 0 2px var(--panel)}
+#cloudDot[data-state=ok]{background:#5bf6ab;box-shadow:0 0 7px #5bf6ab,0 0 0 2px var(--panel)}
+#cloudDot[data-state=pending]{background:#f7c76b;box-shadow:0 0 7px #f7c76b,0 0 0 2px var(--panel)}
+#cloudDot[data-state=error]{background:#ff9b9b;box-shadow:0 0 7px #ff9b9b,0 0 0 2px var(--panel)}
+.account-status{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.account-status::before{content:"";width:7px;height:7px;flex:none;border-radius:50%;background:#8496ab}
+.account-status[data-state=ok]::before{background:#5bf6ab;box-shadow:0 0 7px #5bf6ab}
+.account-status[data-state=pending]::before{background:#f7c76b}
+.account-status[data-state=error]::before{background:#ff9b9b}
+#accountDialog #loginButton{width:100%;margin-top:18px}#accountDialog #logout,#accountDialog #retryCloud{margin-top:12px;width:100%}
 
 /* v3.0.2 — uniform edit controls */
 .editbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:0 7px 8px;align-items:stretch;width:100%;min-width:0}

@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#08111e"><meta name="apple-mobile-web-app-capable" content="yes">
-<title>JARVIS HUB</title><link rel="manifest" href="manifest.webmanifest?v=3.0.5"><link rel="icon" href="hub-assets/jarvis-robot-48.png"><link rel="apple-touch-icon" href="hub-assets/jarvis-robot-192.png"><link rel="stylesheet" href="style.css?v=3.0.5">
+<title>JARVIS HUB</title><link rel="manifest" href="manifest.webmanifest?v=3.0.6"><link rel="icon" href="hub-assets/jarvis-robot-48.png"><link rel="apple-touch-icon" href="hub-assets/jarvis-robot-192.png"><link rel="stylesheet" href="style.css?v=3.0.6">
 </head>
 <body>
 <div class="shell">
-<header><div class="brand"><img src="hub-assets/jarvis-robot-192.png" alt="" width="45" height="45"><div><h1>JARVIS <span>HUB</span></h1><div class="sub">Центр приложений</div></div></div><div class="header-actions"><button id="account" class="icon-button" aria-label="Облачная синхронизация" title="Облачная синхронизация"></button><button id="settings" class="icon-button" aria-label="Настройки" title="Настройки"></button></div></header>
+<header><div class="brand"><img src="hub-assets/jarvis-robot-192.png" alt="" width="45" height="45"><div><h1>JARVIS <span>HUB</span></h1><div class="sub">Центр приложений</div></div></div><div class="header-actions"><button id="account" class="icon-button" aria-label="Аккаунт и синхронизация" title="Аккаунт и синхронизация"><span id="cloudDot" aria-hidden="true"></span></button><button id="settings" class="icon-button" aria-label="Настройки" title="Настройки"></button></div></header>
 <main>
 <section class="hero" aria-label="Состояние HUB">
 <div class="side-info"><span class="side-label">ПРИЛОЖЕНИЯ</span><strong id="summary">0 / 0</strong><small>готовы к запуску</small></div>
@@ -25,13 +25,12 @@
 </svg></div>
 <div class="side-info right-info"><span class="side-label">СОСТОЯНИЕ СЕТИ</span><span class="eyebrow"><i id="networkDot"></i><strong id="network">Сеть</strong></span></div>
 </section>
-<div class="cloud-strip"><span id="cloudDot"></span><span id="cloudStatus">Локальный режим</span><button id="cloudAction">Войти</button></div>
 <div class="section-head"><h2>Мои приложения</h2><button class="small" id="editToggle">Изменить</button></div>
 <div id="tiles" class="tiles"></div>
 <button id="add" class="add" hidden>＋ <span>Добавить приложение</span></button>
 <div class="theme-switch" role="group" aria-label="Цвет интерфейса"><button data-theme="blue"><i></i>Cyber Blue</button><button data-theme="green"><i></i>Matrix</button><button data-theme="purple"><i></i>Neon</button></div>
 </main>
-<footer><span>JARVIS HUB <b>v3.0.5</b></span><button id="install" hidden>Установить HUB</button><button id="help">Как установить</button></footer>
+<footer><span>JARVIS HUB <b>v3.0.6</b></span><button id="install" hidden>Установить HUB</button><button id="help">Как установить</button></footer>
 </div>
 <dialog id="appDialog"><form id="appForm"><div class="dialog-head"><h2 id="dialogTitle">Приложение</h2><button type="button" class="close" data-close="appDialog" aria-label="Закрыть">×</button></div>
 <label>Название<input id="appName" required maxlength="60" placeholder="Например, JARVIS RADIO"></label>
@@ -50,11 +49,12 @@
 </dialog>
 <dialog id="helpDialog"><div class="dialog-head"><h2>Установка HUB</h2><button class="close" data-close="helpDialog" aria-label="Закрыть">×</button></div><p><b>Android / Chrome:</b> меню ⋮ → «Установить приложение» или «Добавить на главный экран».</p><p><b>Windows / Chrome или Edge:</b> значок установки в адресной строке или меню браузера → установка приложения.</p><p><b>iPhone / Safari:</b> «Поделиться» → «На экран Домой».</p><p class="hint">Для установки нужна страница на HTTPS (например, GitHub Pages). После установки HUB открывается даже без интернета, но для его внешних ссылок сеть может понадобиться.</p></dialog>
 <dialog id="accountDialog"><div class="dialog-head"><h2>JARVIS Cloud</h2><button class="close" data-close="accountDialog" aria-label="Закрыть">×</button></div>
+<div id="cloudStatus" class="account-status" role="status" aria-live="polite">Локальный режим</div>
 <p class="hint" id="accountInfo"></p>
 <form id="loginForm" hidden><label>Email<input type="email" id="loginEmail" autocomplete="username" required placeholder="Email"></label><label>Пароль<input type="password" id="loginPassword" autocomplete="current-password" required placeholder="Пароль"></label><button type="submit" class="primary" id="loginButton">Войти</button></form>
 <button id="logout" hidden>Выйти из аккаунта</button><button id="retryCloud" hidden>Повторить подключение</button><div id="accountError" class="error" role="alert"></div></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="firebase-config.js?v=3.0.5" defer></script>
-<script src="app.js?v=3.0.5" defer></script>
-<script src="cloud.js?v=3.0.5" defer></script>
+<script src="firebase-config.js?v=3.0.6" defer></script>
+<script src="app.js?v=3.0.6" defer></script>
+<script src="cloud.js?v=3.0.6" defer></script>
 </body></html>
